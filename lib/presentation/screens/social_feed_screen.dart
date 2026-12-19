@@ -46,10 +46,9 @@ class SocialFeedScreen extends StatelessWidget {
     return Row(
       spacing: NumberConstant.itemGap,
       children: [
-        //StringConst.socialFeed
-        const Expanded(child: Text('', style: AppTextStyles.feedTitle,),),
-        // const CircleIconButton(icon: AssetRes.icHeart,),
-        // const CircleIconButton(icon: AssetRes.icMessageText,),
+        const Expanded(child: Text(StringConst.socialFeed, style: AppTextStyles.feedTitle,),),
+        const CircleIconButton(icon: AssetRes.icHeart,),
+        const CircleIconButton(icon: AssetRes.icMessageText,),
       ],
     );
   }
@@ -77,16 +76,14 @@ class SocialFeedScreen extends StatelessWidget {
                 right: 0,
                 bottom: 0,
                 child: Container(
-                  // decoration: const BoxDecoration(color: AppColors.plusBadgeColor, shape: .circle,),
-                  // padding: .all(NumberConstant.plusBadgePadding),
-
-                  //icPlus
+                  decoration: const BoxDecoration(color: AppColors.plusBadgeColor, shape: .circle,),
+                  padding: .all(NumberConstant.plusBadgePadding),
+                  child: SvgPicture.asset(AssetRes.icPlus,),
                 ),
               ),
           ],
         ),
-        //story.name
-        Text('', style: AppTextStyles.storyLabel,),
+        Text(story.name, style: AppTextStyles.storyLabel,),
       ],
     );
   }
@@ -95,17 +92,16 @@ class SocialFeedScreen extends StatelessWidget {
     return Row(
       spacing: NumberConstant.smallGap,
       children: [
-        // UserAvatar(image: AssetRes.avatarMyStory, size: NumberConstant.composerAvatarSize, borderColor: AppColors.primaryGreenColor, borderWidth: 1.1,),
+        UserAvatar(image: AssetRes.avatarMyStory, size: NumberConstant.composerAvatarSize, borderColor: AppColors.primaryGreenColor, borderWidth: 1.1,),
         Expanded(
           child: Container(
-            // decoration: BoxDecoration(color: AppColors.cardFillColor, borderRadius: .circular(NumberConstant.pillRadius),),
-            // padding: .symmetric(horizontal: 18, vertical: 12),
+            decoration: BoxDecoration(color: AppColors.cardFillColor, borderRadius: .circular(NumberConstant.pillRadius),),
+            padding: .symmetric(horizontal: 18, vertical: 12),
             child: Row(
               spacing: 12,
               children: [
-                //StringConst.whatsGoingOn
-                const Expanded(child: Text('', style: AppTextStyles.composerHint,),),
-                //icImage
+                const Expanded(child: Text(StringConst.whatsGoingOn, style: AppTextStyles.composerHint,),),
+                SvgPicture.asset(AssetRes.icImage,),
               ],
             ),
           ),
@@ -138,16 +134,14 @@ class _FeedList extends StatelessWidget {
           Row(
             spacing: 12,
             children: [
-              // UserAvatar(image: post.authorAvatar, size: NumberConstant.postAvatarSize, borderColor: AppColors.primaryGreenColor, borderWidth: 1.1,),
-              //post.authorName
-              Expanded(child: Text('', style: AppTextStyles.postAuthor,),),
-              // const DotsIconButton(),
+              UserAvatar(image: post.authorAvatar, size: NumberConstant.postAvatarSize, borderColor: AppColors.primaryGreenColor, borderWidth: 1.1,),
+              Expanded(child: Text(post.authorName, style: AppTextStyles.postAuthor,),),
+              const DotsIconButton(),
             ],
           ),
           ClipRRect(
-            // borderRadius: .circular(NumberConstant.imageRadius),
-            //post.image, fit.cover
-            child: AspectRatio(aspectRatio: NumberConstant.postImageAspect, child:  const SizedBox(),),
+            borderRadius: .circular(NumberConstant.imageRadius),
+            child: AspectRatio(aspectRatio: NumberConstant.postImageAspect, child: Image.asset(post.image, fit: .cover,),),
           ),
           Column(
             spacing: NumberConstant.smallGap,
@@ -164,15 +158,13 @@ class _FeedList extends StatelessWidget {
                     const Spacer(),
                     GestureDetector(
                       onTap: ()=> context.read<SocialFeedProvider>().toggleBookmark(post.id),
-                      // child: SvgPicture.asset(AssetRes.icBookmark, colorFilter: post.isBookmarked ? .mode(AppColors.primaryGreenColor, .srcIn) : null,),
+                      child: SvgPicture.asset(AssetRes.icBookmark, colorFilter: post.isBookmarked ? .mode(AppColors.primaryGreenColor, .srcIn) : null,),
                     ),
                   ],
                 ),
               ),
-              //post.caption,
-              Align(alignment: .centerLeft, child: Text('', style: AppTextStyles.postCaption, maxLines: 2, overflow: .ellipsis,),),
-              //post.timeLabel
-              Align(alignment: .centerLeft, child: Text('', style: AppTextStyles.postTime,),),
+              Align(alignment: .centerLeft, child: Text(post.caption, style: AppTextStyles.postCaption, maxLines: 2, overflow: .ellipsis,),),
+              Align(alignment: .centerLeft, child: Text(post.timeLabel, style: AppTextStyles.postTime,),),
             ],
           ),
         ],
@@ -186,9 +178,8 @@ class _FeedList extends StatelessWidget {
       child: Row(
         spacing: NumberConstant.smallGap,
         children: [
-          //icon, color: tintWhite ? .mode(AppColors.whiteColor, .srcIn) : null,
-          //label, postCount
-          Text('', style: AppTextStyles.postCount,),
+          SvgPicture.asset(icon, colorFilter: tintWhite ? .mode(AppColors.whiteColor, .srcIn) : null,),
+          Text(label, style: AppTextStyles.postCount,),
         ],
       ),
     );

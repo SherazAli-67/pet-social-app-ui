@@ -235,7 +235,7 @@ class _HomeBackdrop extends StatelessWidget {
       opacity: NumberConstant.homeBackdropOpacity,
       child: const ColoredBox(
         color: AppColors.backgroundColor,
-        child: IgnorePointer(child: OnboardingView(),),
+        child: IgnorePointer(child: OnboardingView(animate: false,),),
       ),
     );
   }

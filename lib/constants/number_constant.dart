@@ -44,4 +44,22 @@ class NumberConstant {
   static const iconButtonPadding = 9.0;
   static const navIconPadding = 13.5;
   static const plusBadgePadding = 4.0;
+  static const animFast = Duration(milliseconds: 180);
+  static const animMedium = Duration(milliseconds: 280);
+  static const animSlow = Duration(milliseconds: 520);
+  static const animStagger = Duration(milliseconds: 60);
+  static const animCollage = Duration(milliseconds: 760);
+  static const animFloat = Duration(milliseconds: 3600);
+  static const animEntranceOffset = 16.0;
+  static const animCollageOffset = 18.0;
+  static const animPressScale = 0.96;
+  static const animEntranceScale = 0.92;
+  static const animPillScale = 0.72;
+  static const animPillOvershoot = 1.08;
+  static const animPillDrop = 8.0;
+  static const animPillLift = 2.0;
+  static const animFloatOffset = 3.0;
+  static const animArrowNudge = 0.12;
+  static const animCollageStagger = 0.12;
+  static const animCollageSpan = 0.58;
 }
