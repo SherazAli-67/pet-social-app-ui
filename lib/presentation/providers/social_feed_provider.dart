@@ -15,6 +15,15 @@ class SocialFeedProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  void likePost(String id) {
+    final index = _posts.indexWhere((post)=> post.id == id);
+    if (index < 0) return;
+    final post = _posts[index];
+    if (post.isLiked) return;
+    _posts[index] = post.copyWith(isLiked: true, likes: post.likes + 1,);
+    notifyListeners();
+  }
+
   void toggleBookmark(String id) {
     final index = _posts.indexWhere((post)=> post.id == id);
     if (index < 0) return;

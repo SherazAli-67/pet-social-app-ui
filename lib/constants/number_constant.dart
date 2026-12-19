@@ -62,4 +62,13 @@ class NumberConstant {
   static const animArrowNudge = 0.12;
   static const animCollageStagger = 0.12;
   static const animCollageSpan = 0.58;
+  static const animPulse = Duration(milliseconds: 1400);
+  static const animLikeScale = 1.28;
+  static const animPulseScale = 1.05;
+  static const animBadgeScale = 0.6;
+  static const animCountSlide = 0.35;
+  static const animBurst = Duration(milliseconds: 720);
+  static const animBurstHeartSize = 84.0;
+  static const animBurstScaleStart = 0.35;
+  static const animBurstScalePeak = 1.12;
 }
