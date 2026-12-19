@@ -1,0 +1,30 @@
+class NumberConstant {
+  static const horizontalPadding = 18.0;
+  static const sectionGap = 24.0;
+  static const itemGap = 16.0;
+  static const smallGap = 8.0;
+  static const tinyGap = 4.0;
+  static const cardPadding = 18.0;
+  static const feedCardPadding = 24.0;
+  static const cardRadius = 48.0;
+  static const petCardRadius = 48.0;
+  static const imageRadius = 32.0;
+  static const pillRadius = 360.0;
+  static const storyAvatarSize = 64.0;
+  static const headerAvatarSize = 44.0;
+  static const composerAvatarSize = 44.0;
+  static const postAvatarSize = 32.0;
+  static const petImageSize = 80.0;
+  static const careImageSize = 88.0;
+  static const progressHeight = 8.0;
+  static const navBottomGap = 16.0;
+  static const onboardingTitleSize = 48.0;
+  static const collageCardWidthFactor = 0.43;
+  static const collageCardAspect = 0.64;
+  static const postImageAspect = 1.78;
+  static const learnMoreBorder = 1.2;
+  static const storyBorder = 2.2;
+  static const iconButtonPadding = 9.0;
+  static const navIconPadding = 13.5;
+  static const plusBadgePadding = 4.0;
+}
