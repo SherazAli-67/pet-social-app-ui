@@ -30,9 +30,11 @@ class OnboardingCollage extends StatelessWidget {
     return Container(
       width: width,
       height: height,
-      decoration: BoxDecoration(color: color, borderRadius: .circular(NumberConstant.cardRadius),),
-      clipBehavior: .antiAlias,
-      child: Image.asset(image, fit: .cover, alignment: imageAlignment,),
+      // decoration: BoxDecoration(color: color, borderRadius: .circular(NumberConstant.cardRadius),),
+      // clipBehavior: .antiAlias,
+
+      //image, fit.cover, alignment.imageAlignment
+      child: const SizedBox()
     );
   }
 
@@ -44,9 +46,9 @@ class OnboardingCollage extends StatelessWidget {
         child: Container(
           width: width,
           height: height,
-          decoration: BoxDecoration(color: AppColors.glassWhiteColor, borderRadius: .circular(NumberConstant.cardRadius),),
-          clipBehavior: .antiAlias,
-          child: Transform.rotate(angle: 0.16, child: Image.asset(AssetRes.onboardingHusky, fit: .cover,),),
+          // decoration: BoxDecoration(color: AppColors.glassWhiteColor, borderRadius: .circular(NumberConstant.cardRadius),),
+          // clipBehavior: .antiAlias,
+          // child: Transform.rotate(angle: 0.16, child: Image.asset(AssetRes.onboardingHusky, fit: .cover,),),
         ),
       ),
     );

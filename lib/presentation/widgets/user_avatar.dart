@@ -13,9 +13,11 @@ class UserAvatar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      decoration: BoxDecoration(shape: .circle, color: backgroundColor ?? AppColors.whiteColor, border: borderColor == null ? null : .all(color: borderColor!, width: borderWidth,),),
-      padding: .all(borderWidth > 0 ? 3 : 0),
-      child: ClipOval(child: Image.asset(image, height: size, width: size, fit: .cover,),),
+      // decoration: BoxDecoration(shape: .circle, color: backgroundColor ?? AppColors.whiteColor, border: borderColor == null ? null : .all(color: borderColor!, width: borderWidth,),),
+      // padding: .all(borderWidth > 0 ? 3 : 0),
+
+      //image, height,width: size, fit.cover
+      child: ClipOval(child: const SizedBox()),
     );
   }
 }

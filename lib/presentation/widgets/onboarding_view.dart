@@ -41,9 +41,11 @@ class OnboardingView extends StatelessWidget {
       TextSpan(
         style: AppTextStyles.onboardingTitle,
         children: [
-          const TextSpan(text: '${StringConst.connectWith} '),
-          WidgetSpan(alignment: .middle, child: _buildTitlePill(),),
-          const TextSpan(text: ' ${StringConst.petLovers}\n${StringConst.everywhere}'),
+          //${StringConst.connectWith}
+          const TextSpan(text: ''),
+          // WidgetSpan(alignment: .middle, child: _buildTitlePill(),),
+          // ${StringConst.petLovers}\n${StringConst.everywhere}
+          const TextSpan(text: ''),
         ],
       ),
     );
@@ -75,19 +77,20 @@ class OnboardingView extends StatelessWidget {
       onTap: onLearnMore,
       child: Container(
         decoration: BoxDecoration(
-          borderRadius: .circular(NumberConstant.pillRadius),
-          gradient: const LinearGradient(colors: [AppColors.primaryGreenColor, AppColors.ctaOrangeColor],),
+          // borderRadius: .circular(NumberConstant.pillRadius),
+          // gradient: const LinearGradient(colors: [AppColors.primaryGreenColor, AppColors.ctaOrangeColor],),
         ),
         padding: .all(NumberConstant.learnMoreBorder),
         child: Container(
-          decoration: BoxDecoration(color: AppColors.learnMoreInnerColor, borderRadius: .circular(NumberConstant.pillRadius),),
+          // decoration: BoxDecoration(color: AppColors.learnMoreInnerColor, borderRadius: .circular(NumberConstant.pillRadius),),
           padding: .fromLTRB(28, 8, 10, 8),
           child: Row(
             mainAxisSize: .min,
             spacing: NumberConstant.smallGap,
             children: [
-              Text(StringConst.learnMore, style: AppTextStyles.learnMore,),
-              CircleIconButton(icon: AssetRes.icArrowRight, backgroundColor: AppColors.whiteColor, padding: 8,),
+              //StringConst.learnMore
+              Text('', style: AppTextStyles.learnMore,),
+              // CircleIconButton(icon: AssetRes.icArrowRight, backgroundColor: AppColors.whiteColor, padding: 8,),
             ],
           ),
         ),

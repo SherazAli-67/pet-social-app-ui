@@ -6,7 +6,7 @@ import 'package:pet_social_app_ui/presentation/screens/social_feed_screen.dart';
 import 'package:pet_social_app_ui/presentation/screens/welcome_screen.dart';
 
 final GoRouter router = GoRouter(
-  initialLocation: NamedRoutes.welcome.routeName,
+  initialLocation: NamedRoutes.feed.routeName,
   routes: [
     GoRoute(path: NamedRoutes.welcome.routeName, builder: (_, state) => const WelcomeScreen(),),
     StatefulShellRoute.indexedStack(
