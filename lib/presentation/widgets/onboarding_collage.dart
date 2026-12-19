@@ -16,10 +16,10 @@ class OnboardingCollage extends StatelessWidget {
         return Stack(
           clipBehavior: .none,
           children: [
-            Positioned(left: constraints.maxWidth * 0.04, top: constraints.maxHeight * 0.18, child: _buildPhotoCard(width: cardWidth, height: cardHeight, color: AppColors.primaryGreenColor, image: AssetRes.onboardingDachshund, imageAlignment: .bottomCenter,),),
-            Positioned(right: constraints.maxWidth * 0.02, top: constraints.maxHeight * 0.02, child: Transform.rotate(angle: -0.44, child: _buildGlassCard(width: cardWidth, height: cardHeight,),),),
-            Positioned(left: constraints.maxWidth * 0.04, bottom: -cardHeight * 0.28, child: _buildPhotoCard(width: cardWidth, height: cardHeight, color: AppColors.skyBlueColor, image: AssetRes.onboardingDogSunglasses, imageAlignment: .topCenter,),),
-            Positioned(right: constraints.maxWidth * 0.06, bottom: -cardHeight * 0.08, child: _buildPhotoCard(width: cardWidth, height: cardHeight, image: AssetRes.onboardingCat, imageAlignment: .topCenter,),),
+            Positioned(left: constraints.maxWidth * 0.04, top: constraints.maxHeight * 0.14, child: _buildPhotoCard(width: cardWidth, height: cardHeight, color: AppColors.primaryGreenColor, image: AssetRes.onboardingDachshund, imageAlignment: .bottomCenter,),),
+            Positioned(right: constraints.maxWidth * 0.0, top: constraints.maxHeight * 0.0, child: Transform.rotate(angle: -0.44, child: _buildGlassCard(width: cardWidth, height: cardHeight,),),),
+            Positioned(left: constraints.maxWidth * 0.04, bottom: -cardHeight * 0.18, child: _buildPhotoCard(width: cardWidth, height: cardHeight, color: AppColors.skyBlueColor, image: AssetRes.onboardingDogSunglasses, imageAlignment: .topCenter,),),
+            Positioned(right: constraints.maxWidth * 0.05, bottom: -cardHeight * 0.02, child: _buildPhotoCard(width: cardWidth, height: cardHeight, image: AssetRes.onboardingCat, imageAlignment: .topCenter,),),
           ],
         );
       },

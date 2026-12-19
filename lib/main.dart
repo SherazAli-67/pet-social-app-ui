@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:pet_social_app_ui/constants/string_const.dart';
+import 'package:pet_social_app_ui/core/app_colors.dart';
 import 'package:pet_social_app_ui/routing/router.dart';
 
 void main() {
@@ -9,14 +10,11 @@ void main() {
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
-  // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
     return MaterialApp.router(
       title: StringConst.appTitle,
-      theme: ThemeData(
-        brightness: .dark
-      ),
+      theme: ThemeData(brightness: .dark, scaffoldBackgroundColor: AppColors.backgroundColor, fontFamily: 'PlusJakartaSans',),
       routerConfig: router,
       builder: (ctx, child) => child!,
     );

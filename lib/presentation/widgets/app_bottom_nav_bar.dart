@@ -16,7 +16,9 @@ class AppBottomNavBar extends StatelessWidget {
     return SafeArea(
       child: Padding(
         padding: .only(bottom: NumberConstant.navBottomGap),
-        child: Center(
+        child: Align(
+          alignment: .bottomCenter,
+          heightFactor: 1,
           child: ClipRRect(
             borderRadius: .circular(NumberConstant.pillRadius),
             child: BackdropFilter(

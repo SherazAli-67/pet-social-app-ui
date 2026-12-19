@@ -11,7 +11,7 @@ import 'package:pet_social_app_ui/core/models/pet_care_model.dart';
 import 'package:pet_social_app_ui/core/models/pet_model.dart';
 import 'package:pet_social_app_ui/presentation/widgets/circle_icon_button.dart';
 import 'package:pet_social_app_ui/presentation/widgets/dots_icon_button.dart';
-import 'package:pet_social_app_ui/presentation/widgets/onboarding_collage.dart';
+import 'package:pet_social_app_ui/presentation/widgets/onboarding_view.dart';
 import 'package:pet_social_app_ui/presentation/widgets/user_avatar.dart';
 
 class PetsHomeScreen extends StatelessWidget {
@@ -23,20 +23,31 @@ class PetsHomeScreen extends StatelessWidget {
       backgroundColor: AppColors.backgroundColor,
       body: Stack(
         children: [
-          const Positioned.fill(child: Opacity(opacity: 0.35, child: OnboardingCollage(),),),
-          Positioned.fill(child: BackdropFilter(filter: ImageFilter.blur(sigmaX: 40, sigmaY: 40), child: const ColoredBox(color: AppColors.overlayColor,),),),
-          Positioned(left: -40, bottom: 180, child: _buildGlow(AppColors.homeGlowColor),),
-          Positioned(right: -20, bottom: 80, child: _buildGlow(AppColors.chipFillColor),),
+          const Positioned.fill(child: _HomeBackdrop(),),
+          Positioned.fill(
+            child: ClipRect(
+              child: BackdropFilter(
+                filter: ImageFilter.blur(sigmaX: NumberConstant.homeBlurSigma, sigmaY: NumberConstant.homeBlurSigma),
+                child: const ColoredBox(color: AppColors.overlayColor,),
+              ),
+            ),
+          ),
           SafeArea(
             bottom: false,
             child: Padding(
-              padding: .fromLTRB(NumberConstant.horizontalPadding, 12, NumberConstant.horizontalPadding, 0),
-              child: Column(
-                spacing: NumberConstant.sectionGap,
+              padding: .fromLTRB(NumberConstant.horizontalPadding, NumberConstant.homeTopPadding, NumberConstant.horizontalPadding, 0),
+              child: ListView(
+                padding: .only(bottom: NumberConstant.homeListBottomPadding),
                 children: [
-                  _buildHeader(),
-                  _buildPetsSection(),
-                  Expanded(child: _buildCareSection(),),
+                  Column(
+                    crossAxisAlignment: .stretch,
+                    spacing: NumberConstant.homeSectionGap,
+                    children: [
+                      _buildHeader(),
+                      _buildPetsSection(),
+                      _buildCareSection(),
+                    ],
+                  ),
                 ],
               ),
             ),
@@ -46,20 +57,19 @@ class PetsHomeScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildGlow(Color color) {
-    return Container(
-      height: 180,
-      width: 180,
-      decoration: BoxDecoration(shape: .circle, color: color,),
-    );
-  }
-
   Widget _buildHeader() {
     return Row(
-      spacing: NumberConstant.itemGap,
+      spacing: NumberConstant.homeHeaderGap,
       children: [
-        UserAvatar(image: AppData.currentUser.avatar, size: NumberConstant.headerAvatarSize,),
-        Expanded(child: Text(StringConst.welcomeBack, style: AppTextStyles.welcomeName,),),
+        Expanded(
+          child: Row(
+            spacing: NumberConstant.homeInnerGap,
+            children: [
+              UserAvatar(image: AppData.currentUser.avatar, size: NumberConstant.headerAvatarSize,),
+              Expanded(child: Text(StringConst.welcomeBack, style: AppTextStyles.welcomeName,),),
+            ],
+          ),
+        ),
         const CircleIconButton(icon: AssetRes.icBell,),
       ],
     );
@@ -68,11 +78,11 @@ class PetsHomeScreen extends StatelessWidget {
   Widget _buildPetsSection() {
     return Column(
       crossAxisAlignment: .start,
-      spacing: NumberConstant.itemGap,
+      spacing: NumberConstant.homeTitleGap,
       children: [
         Text(StringConst.yourPets, style: AppTextStyles.sectionTitle,),
         Row(
-          spacing: NumberConstant.itemGap,
+          spacing: NumberConstant.homeCardGap,
           children: [
             for (final pet in AppData.pets) Expanded(child: _buildPetCard(pet: pet,),),
           ],
@@ -83,31 +93,35 @@ class PetsHomeScreen extends StatelessWidget {
 
   Widget _buildPetCard({required PetModel pet,}) {
     return Container(
-      decoration: BoxDecoration(color: AppColors.chipFillColor, borderRadius: .circular(NumberConstant.petCardRadius),),
+      decoration: BoxDecoration(color: AppColors.chipFillColor, borderRadius: .circular(NumberConstant.homeCardRadius),),
       padding: .all(NumberConstant.cardPadding),
+      clipBehavior: .antiAlias,
       child: Column(
         crossAxisAlignment: .start,
-        spacing: 12,
+        spacing: NumberConstant.homeInnerGap,
         children: [
-          Container(
-            decoration: BoxDecoration(color: pet.imageBackground, borderRadius: .circular(NumberConstant.imageRadius),),
-            clipBehavior: .antiAlias,
-            child: Image.asset(pet.image, height: NumberConstant.petImageSize, width: NumberConstant.petImageSize, fit: .cover,),
+          ClipRRect(
+            borderRadius: .circular(NumberConstant.homeImageRadius),
+            child: ColoredBox(
+              color: pet.imageBackground ?? AppColors.chipFillColor,
+              child: Image.asset(pet.image, height: NumberConstant.petImageSize, width: NumberConstant.petImageSize, fit: pet.imageBackground == null ? .cover : .contain, alignment: pet.imageBackground == null ? .center : .bottomCenter,),
+            ),
           ),
           Column(
             crossAxisAlignment: .start,
-            spacing: NumberConstant.smallGap,
+            spacing: NumberConstant.homeTextGap,
             children: [
               Text(pet.name, style: AppTextStyles.petName,),
               Opacity(opacity: 0.7, child: Text(pet.meta, style: AppTextStyles.petMeta,),),
               Column(
                 crossAxisAlignment: .start,
-                spacing: NumberConstant.tinyGap,
+                spacing: NumberConstant.homeProgressGap,
                 children: [
                   ClipRRect(
                     borderRadius: .circular(NumberConstant.pillRadius),
                     child: SizedBox(
                       height: NumberConstant.progressHeight,
+                      width: double.infinity,
                       child: Stack(
                         children: [
                           const ColoredBox(color: AppColors.progressTrackColor, child: SizedBox.expand(),),
@@ -128,20 +142,18 @@ class PetsHomeScreen extends StatelessWidget {
 
   Widget _buildCareSection() {
     return Column(
-      spacing: NumberConstant.itemGap,
+      spacing: NumberConstant.homeTitleGap,
       children: [
         Row(
+          spacing: NumberConstant.homeTextGap,
           children: [
             const Expanded(child: Text(StringConst.petCareNearby, style: AppTextStyles.sectionTitle,),),
-            Text(StringConst.seeMore, style: AppTextStyles.seeMore,),
+            Opacity(opacity: 0.7, child: Text(StringConst.seeMore, style: AppTextStyles.seeMore,),),
           ],
         ),
-        Expanded(
-          child: ListView.builder(
-            padding: .only(bottom: 110),
-            itemCount: AppData.nearbyCare.length,
-            itemBuilder: (_, index) => Padding(padding: .only(bottom: index == AppData.nearbyCare.length - 1 ? 0 : NumberConstant.itemGap), child: _buildCareCard(care: AppData.nearbyCare[index],),),
-          ),
+        Column(
+          spacing: NumberConstant.homeCardGap,
+          children: [for (final care in AppData.nearbyCare) _buildCareCard(care: care,),],
         ),
       ],
     );
@@ -149,27 +161,28 @@ class PetsHomeScreen extends StatelessWidget {
 
   Widget _buildCareCard({required PetCareModel care,}) {
     return Container(
-      decoration: BoxDecoration(color: AppColors.chipFillColor, borderRadius: .circular(NumberConstant.petCardRadius),),
+      decoration: BoxDecoration(color: AppColors.chipFillColor, borderRadius: .circular(NumberConstant.homeCardRadius),),
       padding: .all(NumberConstant.cardPadding),
+      clipBehavior: .antiAlias,
       child: Row(
-        spacing: 12,
+        spacing: NumberConstant.homeInnerGap,
         children: [
           ClipRRect(
-            borderRadius: .circular(NumberConstant.imageRadius),
+            borderRadius: .circular(NumberConstant.homeImageRadius),
             child: Image.asset(care.image, height: NumberConstant.careImageSize, width: NumberConstant.careImageSize, fit: .cover,),
           ),
           Expanded(
             child: Column(
               crossAxisAlignment: .start,
-              spacing: 12,
+              spacing: NumberConstant.homeInnerGap,
               children: [
                 Column(
                   crossAxisAlignment: .start,
-                  spacing: NumberConstant.smallGap,
+                  spacing: NumberConstant.homeTextGap,
                   children: [
                     Text(care.name, style: AppTextStyles.careTitle,),
                     Row(
-                      spacing: NumberConstant.itemGap,
+                      spacing: NumberConstant.homeMetaGap,
                       children: [
                         _buildMetaChip(icon: AssetRes.icLocation, label: care.distance,),
                         _buildMetaChip(icon: AssetRes.icStar, label: care.rating,),
@@ -178,7 +191,7 @@ class PetsHomeScreen extends StatelessWidget {
                   ],
                 ),
                 Wrap(
-                  spacing: NumberConstant.smallGap,
+                  spacing: NumberConstant.homeTextGap,
                   runSpacing: NumberConstant.smallGap,
                   children: [for (final tag in care.tags) _buildTag(tag),],
                 ),
@@ -206,9 +219,24 @@ class PetsHomeScreen extends StatelessWidget {
 
   Widget _buildTag(String tag) {
     return Container(
-      decoration: BoxDecoration(color: AppColors.chipFillColor, borderRadius: .circular(NumberConstant.pillRadius), border: .all(color: AppColors.chipBorderColor,),),
-      padding: .symmetric(horizontal: 10, vertical: 4),
+      decoration: BoxDecoration(color: AppColors.chipFillColor, borderRadius: .circular(NumberConstant.pillRadius), border: .all(color: AppColors.chipBorderColor, width: NumberConstant.tagBorderWidth,),),
+      padding: .symmetric(horizontal: NumberConstant.tagHorizontalPadding, vertical: NumberConstant.tagVerticalPadding),
       child: Text(tag, style: AppTextStyles.careTag,),
+    );
+  }
+}
+
+class _HomeBackdrop extends StatelessWidget {
+  const _HomeBackdrop();
+
+  @override
+  Widget build(BuildContext context) {
+    return Opacity(
+      opacity: NumberConstant.homeBackdropOpacity,
+      child: const ColoredBox(
+        color: AppColors.backgroundColor,
+        child: IgnorePointer(child: OnboardingView(),),
+      ),
     );
   }
 }

@@ -17,6 +17,7 @@ class AppColors {
   static const cardFillColor = Color(0x0AFFFFFF);
   static const chipFillColor = Color(0x14FFFFFF);
   static const learnMoreFillColor = Color(0x24FFFFFF);
+  static const learnMoreInnerColor = Color(0xFF2A2A2A);
   static const progressTrackColor = Color(0x33FFFFFF);
   static const navBarColor = Color(0xB31B1B1B);
   static const navBorderColor = Color(0x66E2E2E2);
